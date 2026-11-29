@@ -100,7 +100,7 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
     assert.ok(html.slice(markerStart,markerEnd).includes('class="building-label">'+name+'</span>'));
   }
 
-  const expectedBuildingArt=[["1","/assets/seljuk-center-hero.svg"],["2","/assets/buildings/barracks.svg"],["3","/assets/buildings/stable.svg"],["4","/assets/buildings/blacksmith.svg"],["5","/assets/buildings/school.svg"],["6","/assets/buildings/lumberjack.svg"],["7","/assets/buildings/temple.svg"],["8","/assets/buildings/market.svg"],["9","/assets/buildings/archery.svg"]];
+  const expectedBuildingArt=[["1","/assets/seljuk-center-hero.svg"],["2","/assets/buildings/barracks-seljuk.svg"],["3","/assets/buildings/stable-seljuk.svg"],["4","/assets/buildings/blacksmith.svg"],["5","/assets/buildings/school.svg"],["6","/assets/buildings/lumberjack.svg"],["7","/assets/buildings/temple.svg"],["8","/assets/buildings/market.svg"],["9","/assets/buildings/archery.svg"]];
   for(const [slot,asset] of expectedBuildingArt){
     const markerStart=stageHtml.indexOf('data-building-slot="'+slot+'"');
     const markerEnd=stageHtml.indexOf("</button>",markerStart);
@@ -108,6 +108,18 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
     assert.ok(marker.includes('class="building-marker-art" src="'+asset+'"'),"slot "+slot+" uses its own isometric building asset");
   }
   assert.ok(stageHtml.includes('class="wall-marker-art" src="/assets/buildings/wall.svg"'));
+  const barracksArtResponse=await fetch(base+"/assets/buildings/barracks-seljuk.svg");
+  assert.equal(barracksArtResponse.status,200);
+  const barracksArt=await barracksArtResponse.text();
+  assert.match(barracksArt,/<title id="title">Selçuklu kışlası<\/title>/);
+  assert.match(barracksArt,/M48 104 160 43 160 91 72 139/);
+  assert.match(barracksArt,/id="tiles"/);
+  const stableArtResponse=await fetch(base+"/assets/buildings/stable-seljuk.svg");
+  assert.equal(stableArtResponse.status,200);
+  const stableArt=await stableArtResponse.text();
+  assert.match(stableArt,/<title id="title">Selçuklu ahırı<\/title>/);
+  assert.match(stableArt,/horse silhouette/);
+  assert.match(stableArt,/id="tiles"/);
   const centerHeroResponse=await fetch(base+"/assets/seljuk-center-hero.svg");
   assert.equal(centerHeroResponse.status,200);
   const centerHeroSvg=await centerHeroResponse.text();
@@ -266,7 +278,7 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   assert.match(appScript,/buildingEmblem\.src=BUILDING_ART\[slot\]/);
   assert.match(appScript,/const art=node\.querySelector\("\.building-marker-art"\)/);
   assert.match(appScript,/art\.src=BUILDING_ART\[slot\]/);
-  for(const assetPath of ["/assets/seljuk-center.svg","/assets/buildings/barracks.svg","/assets/buildings/stable.svg","/assets/buildings/blacksmith.svg","/assets/buildings/school.svg","/assets/buildings/lumberjack.svg","/assets/buildings/temple.svg","/assets/buildings/market.svg","/assets/buildings/archery.svg","/assets/buildings/wall.svg"]){
+  for(const assetPath of ["/assets/seljuk-center.svg","/assets/buildings/barracks-seljuk.svg","/assets/buildings/stable-seljuk.svg","/assets/buildings/blacksmith.svg","/assets/buildings/school.svg","/assets/buildings/lumberjack.svg","/assets/buildings/temple.svg","/assets/buildings/market.svg","/assets/buildings/archery.svg","/assets/buildings/wall.svg"]){
     const buildingAsset=await fetch(base+assetPath);
     assert.equal(buildingAsset.status,200,assetPath);
     assert.match(buildingAsset.headers.get("content-type"),/image\/svg\+xml/);
