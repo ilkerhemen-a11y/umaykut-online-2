@@ -223,8 +223,8 @@ const BUILDING_SLOT_TYPES={
 };
 const BUILDING_ART={
  "1":"/assets/seljuk-center.svg",
- "2":"/assets/buildings/barracks.svg",
- "3":"/assets/buildings/stable.svg",
+ "2":"/assets/buildings/barracks-seljuk.svg",
+ "3":"/assets/buildings/stable-seljuk.svg",
  "4":"/assets/buildings/blacksmith.svg",
  "5":"/assets/buildings/school.svg",
  "6":"/assets/buildings/lumberjack.svg",

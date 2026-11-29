@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="title desc">
+<title id="title">Selçuklu ahırı</title>
+<desc id="desc">Turkuaz çinili alçak çatısı, kemerli at bölmeleri, yemlik ve saman balyaları bulunan izometrik taş ahır.</desc>
+<defs>
+ <linearGradient id="stoneFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee2c4"/><stop offset=".55" stop-color="#cbb991"/><stop offset="1" stop-color="#8d7754"/></linearGradient>
+ <linearGradient id="stoneSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5b18b"/><stop offset="1" stop-color="#65533a"/></linearGradient>
+ <linearGradient id="roofFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#69c4b9"/><stop offset=".55" stop-color="#247e83"/><stop offset="1" stop-color="#12434c"/></linearGradient>
+ <linearGradient id="roofSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#247b82"/><stop offset="1" stop-color="#102f3b"/></linearGradient>
+ <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a87945"/><stop offset="1" stop-color="#503522"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f3dc91"/><stop offset="1" stop-color="#9b6b2b"/></linearGradient>
+ <pattern id="tiles" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 1 17 9 9 17 1 9Z" fill="none" stroke="#f2dfa9" stroke-width="1.3"/><circle cx="9" cy="9" r="1.5" fill="#f4d987"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="edge" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#09120d" flood-opacity=".55"/></filter>
+</defs>
+<ellipse cx="160" cy="211" rx="126" ry="17" fill="#07110b" opacity=".48" filter="url(#shadow)"/>
+<!-- broad stone courtyard platform -->
+<path d="M24 165 160 216 296 165 160 114Z" fill="#51442f" stroke="#2d2a20" stroke-width="4"/>
+<path d="M38 161 160 207 282 161 160 120Z" fill="#c8b68f" stroke="#eee0b9" stroke-width="3"/>
+<path d="M38 161 160 207 160 216 24 165Z" fill="#786346"/>
+<path d="M160 207 282 161 296 165 160 216Z" fill="#554630"/>
+<!-- left and right stable wings -->
+<path d="M55 111 160 148 160 193 55 155Z" fill="url(#stoneFront)" stroke="#67553a" stroke-width="3"/>
+<path d="M160 148 265 111 265 155 160 193Z" fill="url(#stoneSide)" stroke="#51432f" stroke-width="3"/>
+<!-- turquoise geometric frieze -->
+<path d="M56 124 160 161 264 124 264 137 160 175 56 137Z" fill="url(#roofFront)" stroke="#e6d6a9" stroke-width="2"/>
+<path d="M56 124 160 161 264 124 264 137 160 175 56 137Z" fill="url(#tiles)" opacity=".9"/>
+<!-- front left pair of arched stalls -->
+<g filter="url(#edge)">
+ <path d="M72 153V133Q85 116 98 142V162Z" fill="#49372a" stroke="#ead7aa" stroke-width="3"/>
+ <path d="M78 156V137Q85 127 92 145V161Z" fill="url(#wood)" stroke="#d4ad69" stroke-width="2"/>
+ <path d="M109 166V146Q122 129 135 155V175Z" fill="#49372a" stroke="#ead7aa" stroke-width="3"/>
+ <path d="M115 169V150Q122 140 129 158V174Z" fill="url(#wood)" stroke="#d4ad69" stroke-width="2"/>
+</g>
+<!-- stable door boards and iron rings -->
+<g stroke="#d8b56d" stroke-width="1.5"><path d="M84 138V157M122 151V171M78 148H92M115 160H129"/></g>
+<!-- horse silhouette in the open right stall -->
+<path d="M185 170Q180 158 187 149L195 141 208 142 216 150 226 153 231 160 225 165 217 162 212 176 205 179 204 163 196 163 191 178 184 179Z" fill="#3d3025" stroke="#e3c88d" stroke-width="1.8"/>
+<path d="M207 143 211 134 218 139 216 149" fill="#49372a" stroke="#e3c88d" stroke-width="1.5"/>
+<path d="M217 149 224 146 228 151" fill="none" stroke="#d6b36c" stroke-width="1.5"/>
+<circle cx="215" cy="145" r="1.4" fill="#f5d987"/>
+<!-- right wall ventilation windows -->
+<g fill="#153e46" stroke="#e5d4a9" stroke-width="2"><path d="M240 137 249 134V150L240 153Z"/></g>
+<!-- broad low roof, tiled Seljuk style -->
+<path d="M38 112 160 49 160 94 58 143Z" fill="url(#roofFront)" stroke="#113d48" stroke-width="4"/>
+<path d="M160 49 282 112 262 143 160 94Z" fill="url(#roofSide)" stroke="#102f3a" stroke-width="4"/>
+<path d="M38 112 160 49 282 112" fill="none" stroke="#f0d9a1" stroke-width="4" stroke-linecap="round"/>
+<path d="M52 112 160 58 268 112" fill="none" stroke="#9ce0d2" stroke-width="2" opacity=".8"/>
+<!-- roof tile pattern on both slopes -->
+<path d="M38 112 160 49 160 94 58 143Z" fill="url(#tiles)" opacity=".9"/>
+<path d="M160 49 282 112 262 143 160 94Z" fill="url(#tiles)" opacity=".65"/>
+<g fill="none" stroke="#b6e3d4" stroke-width="1.6" opacity=".55">
+ <path d="M72 94 72 136M97 81 97 124M122 68 122 111M147 55 147 100"/>
+ <path d="M174 56 174 101M198 69 198 114M222 81 222 126M247 94 247 137"/>
+</g>
+<!-- carved ridge and gold crescent finial -->
+<path d="M160 49V31" stroke="#d9b66b" stroke-width="3"/>
+<path d="M160 31Q174 22 183 34Q169 43 160 31Z" fill="url(#gold)" stroke="#7c5628" stroke-width="1.5"/>
+<!-- hay loft vent and timber braces -->
+<path d="M139 80 160 69 181 80 160 92Z" fill="#e5d5ae" stroke="#705c3c" stroke-width="2"/>
+<path d="M145 81 160 73 175 81 160 89Z" fill="#163f47" stroke="#cda65d" stroke-width="1.5"/>
+<!-- side stall braces -->
+<g fill="none" stroke="#4c3425" stroke-width="3"><path d="M190 157 190 183M205 151 205 177M220 145 220 171"/></g>
+<!-- hay bales at the side -->
+<g stroke="#8c672f" stroke-width="2">
+ <path d="M48 170 66 177 66 194 48 187Z" fill="#d5ad54"/>
+ <path d="M66 177 80 171 80 188 66 194Z" fill="#a77a35"/>
+ <path d="M48 170 62 164 80 171 66 177Z" fill="#f0d17a"/>
+ <path d="M62 166V183M53 169V189" fill="none" />
+</g>
+<!-- water and feed trough -->
+<path d="M203 190 226 181 247 189 224 199Z" fill="#6f5434" stroke="#e1c98f" stroke-width="2"/>
+<path d="M203 190V199L224 208 247 199V189L224 199Z" fill="url(#wood)" stroke="#59412a" stroke-width="2"/>
+<path d="M208 191 224 197 241 190" fill="none" stroke="#9bd2c5" stroke-width="2"/>
+<!-- front steps and stone edging -->
+<path d="M89 184 160 210 231 184V192L160 219 89 192Z" fill="#e4d3a9" stroke="#786346" stroke-width="2"/>
+<path d="M78 194 160 224 242 194V202L160 232 78 202Z" fill="#9d865f" stroke="#5f4d34" stroke-width="2"/>
+<path d="M68 204 160 238 252 204" fill="none" stroke="#f0dfb8" stroke-width="2.5"/>
+<!-- golden stable emblem -->
+<path d="M160 131 168 139 160 147 152 139Z" fill="url(#gold)" stroke="#795523" stroke-width="1.5"/>
+<path d="M160 135 164 139 160 143 156 139Z" fill="#176777"/>
+</svg>
