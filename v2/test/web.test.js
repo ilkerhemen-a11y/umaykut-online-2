@@ -142,8 +142,8 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   const expectedPositions=[["1",53.68,51.25],["2",42.23,38.35],["3",67.92,59.54],["4",24.62,53.54],["5",72.69,44.7],["6",28.04,43.46],["7",60.15,38.31],["8",45.03,58.37],["9",78.9,52.57]];
   // Check the actual CSS marker dimensions at 320px and 375px phone widths.
   const mobileLayouts=[
-    {width:320,height:480,centerWidth:50,centerHeight:44,markerWidth:28,markerHeight:24},
-    {width:375,height:562.5,centerWidth:54,centerHeight:48,markerWidth:34,markerHeight:30}
+    {width:320,height:480,centerWidth:50,centerHeight:44,markerWidth:28,markerHeight:24,artWidth:38,artHeight:30},
+    {width:375,height:562.5,centerWidth:54,centerHeight:48,markerWidth:34,markerHeight:30,artWidth:38,artHeight:30}
   ];
   for(const layout of mobileLayouts){
     const mobileMarkers=expectedPositions.map(([slot,x,y])=>({
