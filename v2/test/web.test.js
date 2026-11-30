@@ -148,8 +148,8 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   for(const layout of mobileLayouts){
     const mobileMarkers=expectedPositions.map(([slot,x,y])=>({
       slot,x,y,
-      width:slot==="1"?layout.centerWidth:layout.markerWidth,
-      height:slot==="1"?layout.centerHeight:layout.markerHeight
+      width:slot==="1"?layout.centerWidth:slot==="8"?layout.markerWidth:layout.artWidth,
+      height:slot==="1"?layout.centerHeight:slot==="8"?layout.markerHeight:layout.artHeight
     }));
     for(let i=0;i<mobileMarkers.length;i++){
       for(let j=i+1;j<mobileMarkers.length;j++){
