@@ -18,19 +18,20 @@ const UNIT_BASE = {
   heavy_cavalry: { name: "Ağır Süvari", icon: "🐴", building: "stable", level: 10, attack: 76, infantryDefense: 48, cavalryDefense: 55, speed: 9, carry: 90, cost: { wood: 90, food: 130, iron: 100, gold: 15, horses: 2 } }
 };
 const FACTIONS = {
-  gokturk: { name: "Göktürk", bonuses: { archerAttack: 1.10, cavalrySpeed: 1, infantryDefense: 1 } },
+  gokturk: { name: "Göktürk", bonuses: { archerAttack: 1, cavalrySpeed: 1, infantryDefense: 1 } },
   hun: { name: "Hun", bonuses: { archerAttack: 1, cavalrySpeed: 1.15, infantryDefense: 1 } },
   seljuk: { name: "Selçuklu", bonuses: { archerAttack: 1, cavalrySpeed: 1, infantryDefense: 1 } }
 };
 const FACTION_UNITS = {
   gokturk: {
-    infantry: { name: "Türk Savaşçısı", icon: "🗡️", attack: 30 },
-    archer: { name: "Börü Okçusu", icon: "🏹", attack: 38 },
-    shield: { name: "Tigin Kalkanlısı", icon: "🛡️", infantryDefense: 45 },
-    guard: { name: "Börü Muhafızı", icon: "⚔️", attack: 62 },
-    light_cavalry: { name: "Türk Akıncısı", icon: "🐎", speed: 15 },
-    mounted_archer: { name: "Börü Atlı Okçusu", icon: "🎯", attack: 53 },
-    heavy_cavalry: { name: "Tigin Süvarisi", icon: "🐴", attack: 80 }
+    // Göktürk statları kullanıcının verdiği tabloyla birebir eşleşir.
+    infantry: { name: "Çeri", icon: "🗡️", building: "barracks", level: 1, attack: 20, infantryDefense: 30, cavalryDefense: 15 },
+    archer: { name: "Yaycı", icon: "🏹", building: "archery", level: 1, attack: 50, attackDisplay: "25 × 2", infantryDefense: 100, cavalryDefense: 30 },
+    shield: { name: "Muhafız", icon: "🛡️", building: "barracks", level: 5, attack: 10, infantryDefense: 20, cavalryDefense: 150 },
+    guard: { name: "Alp", icon: "⚔️", building: "barracks", level: 10, attack: 100, infantryDefense: 80, cavalryDefense: 40 },
+    light_cavalry: { name: "Börü", icon: "🐺", building: "stable", level: 1, attack: 40, infantryDefense: 140, cavalryDefense: 50 },
+    mounted_archer: { name: "Atlı Okçu", icon: "🎯", building: "stable", level: 5, attack: 110, infantryDefense: 50, cavalryDefense: 50 },
+    heavy_cavalry: { name: "Süvari", icon: "🐴", building: "stable", level: 10, attack: 150, infantryDefense: 110, cavalryDefense: 110 }
   },
   hun: {
     infantry: { name: "Toygun", icon: "🛡️", attack: 35, infantryDefense: 25, cavalryDefense: 15, speed: 16 },
@@ -82,7 +83,7 @@ export function getTroopCatalog(factionId, buildings = {}, storedUpgrades = {}) 
     const blacksmithLevel = Math.max(1, Math.min(10, Number(blacksmithState?.level) || 1));
     const blacksmithMultiplier = 1 + (blacksmithLevel - 1) * 0.02;
     const attackBonus = HORSE_UNITS.has(id) ? 0 : upgrades.infantryAttack;
-    const attack = Math.round(unit.attack * (faction === "gokturk" && id.includes("archer") ? 1.10 : 1) * blacksmithMultiplier) + attackBonus;
+    const attack = Math.round(unit.attack * blacksmithMultiplier) + attackBonus;
     const infantryDefense = Math.round(unit.infantryDefense * blacksmithMultiplier) + upgrades.infantryDefense;
     const cavalryDefense = Math.round(unit.cavalryDefense * blacksmithMultiplier) + upgrades.cavalryDefense;
     const speed = Math.round(unit.speed);
