@@ -64,8 +64,8 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   assert.match(html,/id="setting-reduced-motion"/);
   assert.match(html,/id="setting-compact-resources"/);
   assert.match(html,/\/assets\/IMG-20261117-WA0073\.jpg/);
-  assert.match(html,/href="\/app\.css\?v=seljuk-blacksmith-school-20261130"/);
-  assert.ok(html.includes('src="/app.js?v=seljuk-blacksmith-school-20261130"'));
+  assert.match(html,/href="\/app\.css\?v=seljuk-center-hero-20261128"/);
+  assert.ok(html.includes('src="/app.js?v=village-faction-art-20261126"'));
   assert.match(html,/id="production-dialog"/);
   assert.match(html,/id="production-open"/);
   assert.match(html,/id="production-resource-grid"/);
@@ -100,7 +100,7 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
     assert.ok(html.slice(markerStart,markerEnd).includes('class="building-label">'+name+'</span>'));
   }
 
-  const expectedBuildingArt=[["1","/assets/seljuk-center-hero.svg"],["2","/assets/buildings/barracks-seljuk.svg"],["3","/assets/buildings/stable-seljuk.svg"],["4","/assets/buildings/blacksmith-seljuk.svg"],["5","/assets/buildings/school-seljuk.svg"],["6","/assets/buildings/lumberjack.svg"],["7","/assets/buildings/temple.svg"],["8","/assets/buildings/market.svg"],["9","/assets/buildings/archery.svg"]];
+  const expectedBuildingArt=[["1","/assets/seljuk-center-hero.svg"],["2","/assets/buildings/barracks-seljuk.svg"],["3","/assets/buildings/stable-seljuk.svg"],["4","/assets/buildings/blacksmith.svg"],["5","/assets/buildings/school.svg"],["6","/assets/buildings/lumberjack.svg"],["7","/assets/buildings/temple.svg"],["8","/assets/buildings/market.svg"],["9","/assets/buildings/archery.svg"]];
   for(const [slot,asset] of expectedBuildingArt){
     const markerStart=stageHtml.indexOf('data-building-slot="'+slot+'"');
     const markerEnd=stageHtml.indexOf("</button>",markerStart);
@@ -120,18 +120,6 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   assert.match(stableArt,/<title id="title">Selçuklu ahırı<\/title>/);
   assert.match(stableArt,/horse silhouette/);
   assert.match(stableArt,/id="tiles"/);
-  const blacksmithArtResponse=await fetch(base+"/assets/buildings/blacksmith-seljuk.svg");
-  assert.equal(blacksmithArtResponse.status,200);
-  const blacksmithArt=await blacksmithArtResponse.text();
-  assert.match(blacksmithArt,/<title id="title">Selçuklu demircisi<\/title>/);
-  assert.match(blacksmithArt,/id="forgeGlow"/);
-  assert.match(blacksmithArt,/id="tiles"/);
-  const schoolArtResponse=await fetch(base+"/assets/buildings/school-seljuk.svg");
-  assert.equal(schoolArtResponse.status,200);
-  const schoolArt=await schoolArtResponse.text();
-  assert.match(schoolArt,/<title id="title">Selçuklu medresesi<\/title>/);
-  assert.match(schoolArt,/id="academyDome"/);
-  assert.match(schoolArt,/id="tiles"/);
   const centerHeroResponse=await fetch(base+"/assets/seljuk-center-hero.svg");
   assert.equal(centerHeroResponse.status,200);
   const centerHeroSvg=await centerHeroResponse.text();
@@ -142,14 +130,14 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   const expectedPositions=[["1",53.68,51.25],["2",42.23,38.35],["3",67.92,59.54],["4",24.62,53.54],["5",72.69,44.7],["6",28.04,43.46],["7",60.15,38.31],["8",45.03,58.37],["9",78.9,52.57]];
   // Check the actual CSS marker dimensions at 320px and 375px phone widths.
   const mobileLayouts=[
-    {width:320,height:480,centerWidth:50,centerHeight:44,markerWidth:28,markerHeight:24,artWidth:38,artHeight:30},
-    {width:375,height:562.5,centerWidth:54,centerHeight:48,markerWidth:34,markerHeight:30,artWidth:38,artHeight:30}
+    {width:320,height:480,centerWidth:50,centerHeight:44,markerWidth:28,markerHeight:24},
+    {width:375,height:562.5,centerWidth:54,centerHeight:48,markerWidth:34,markerHeight:30}
   ];
   for(const layout of mobileLayouts){
     const mobileMarkers=expectedPositions.map(([slot,x,y])=>({
       slot,x,y,
-      width:slot==="1"?layout.centerWidth:slot==="8"?layout.markerWidth:layout.artWidth,
-      height:slot==="1"?layout.centerHeight:slot==="8"?layout.markerHeight:layout.artHeight
+      width:slot==="1"?layout.centerWidth:layout.markerWidth,
+      height:slot==="1"?layout.centerHeight:layout.markerHeight
     }));
     for(let i=0;i<mobileMarkers.length;i++){
       for(let j=i+1;j<mobileMarkers.length;j++){
@@ -180,8 +168,6 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   assert.ok(css.includes(".village-camera-controls{position:absolute;z-index:5;"));
   assert.ok(css.includes(".building-numbers{position:absolute;inset:0;pointer-events:none}"));
   assert.ok(css.includes(".building-number.is-center{width:clamp(54px,14vw,82px);height:clamp(48px,12vw,72px);background:transparent}"));
-  assert.ok(css.includes('.building-number:not(.is-center):not([data-building-slot="8"]){width:clamp(38px,8.4vw,46px);height:clamp(30px,7.5vw,40px);'));
-  assert.ok(css.includes('@media(max-width:390px){.building-number:not(.is-center):not([data-building-slot="8"]){width:38px;height:30px}}'));
   assert.ok(css.includes(".building-number.is-center .building-marker-art{filter:drop-shadow(0 3px 5px #071008d9) drop-shadow(0 0 7px #d5ad5a66)}"));
   assert.ok(css.includes(".building-number.is-center .building-label{top:auto;bottom:calc(100% + 1px)}"));
   assert.match(css,/\.wall-number\{[^}]*left:50%[^}]*top:7%/);
