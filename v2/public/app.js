@@ -1081,13 +1081,13 @@ let armyState=null;
 let armyRefreshTimer=null;
 const troopPortraitPositions={scout:"0% 0%",infantry:"33.333% 0%",archer:"66.667% 0%",shield:"100% 0%",guard:"0% 100%",light_cavalry:"33.333% 100%",mounted_archer:"66.667% 100%",heavy_cavalry:"100% 100%"};
 const gokturkTroopPortraitFiles={
- infantry:"gokturk-cheri.webp", // Çeri
- archer:"gokturk-yayci.webp", // Yaycı
- shield:"gokturk-muhafiz.webp", // Muhafız
- guard:"gokturk-alp.webp", // Alp
- light_cavalry:"gokturk-boru.webp", // Börü
- mounted_archer:"gokturk-atli-okcu.webp", // Atlı Okçu
- heavy_cavalry:"gokturk-suvari.webp" // Süvari
+ infantry:"https://github.com/user-attachments/assets/8c06782f-22a8-4659-9990-522b1e38783b", // Çeri
+ archer:"https://github.com/user-attachments/assets/d28ad996-c6bc-4ce8-97ef-059177ad6a89", // Yaycı
+ shield:"https://github.com/user-attachments/assets/4454fded-c7ce-4f91-b888-3db733d2ed85", // Muhafız
+ guard:"https://github.com/user-attachments/assets/ff5b1852-7eef-4203-a85c-5c9d43c8928a", // Alp
+ light_cavalry:"https://github.com/user-attachments/assets/40559bd1-39b9-4208-977c-b4ab8afbd1ec", // Börü
+ mounted_archer:"https://github.com/user-attachments/assets/1625d4de-870f-4566-89f0-71c574070dfd", // Atlı Okçu
+ heavy_cavalry:"https://github.com/user-attachments/assets/816705ae-67f4-4d07-9a41-6f6b4aa61006" // Süvari
 };
 const hunTroopPortraitFiles={
  infantry:"IMG-20261124-WA7476.jpg", // Toygun
@@ -1113,7 +1113,7 @@ function applyTroopPortrait(node,unitId,factionId=activeFactionId()){
  node.classList.add("troop-portrait-sprite");
  const factionPortraitFile=faction==="gokturk"?gokturkTroopPortraitFiles[unitId]:faction==="hun"?hunTroopPortraitFiles[unitId]:faction==="seljuk"?seljukTroopPortraitFiles[unitId]:null;
  const useFactionPortrait=Boolean(factionPortraitFile);
- const portraitUrl=useFactionPortrait?'/assets/factions/'+factionPortraitFile:'/assets/soldiers/soldier-sprite.webp';
+ const portraitUrl=useFactionPortrait?(factionPortraitFile.startsWith("https://")?factionPortraitFile:'/assets/factions/'+factionPortraitFile):'/assets/soldiers/soldier-sprite.webp';
  node.style.setProperty("--unit-portrait",'url("'+portraitUrl+'")');
  node.style.setProperty("--unit-size",useFactionPortrait?"cover":"400% 200%");
  node.style.setProperty("--unit-position",useFactionPortrait?"center":(troopPortraitPositions[unitId]||"0% 0%"));
