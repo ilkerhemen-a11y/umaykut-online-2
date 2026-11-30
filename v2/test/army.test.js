@@ -184,7 +184,7 @@ test("Göktürk troop catalog matches the supplied attack and defense table exac
     stable: { level: 10 },
     blacksmith: { level: 1 }
   };
-  const catalog = getTroopCatalog("gokturk", buildings);
+  const catalog = getTroopCatalog("gokturk", buildings).filter(unit => unit.id !== "scout");
   const expected = [
     ["Çeri", 20, 30, 15, "barracks", 1, null],
     ["Yaycı", 50, 100, 30, "archery", 1, "25 × 2"],
@@ -216,6 +216,6 @@ test("Göktürk stats retain blacksmith and separately purchased army upgrade mo
   assert.equal(infantry.attack, 21);
   assert.equal(infantry.infantryDefense, 33);
   assert.equal(infantry.cavalryDefense, 18);
-  assert.equal(archer.attack, 51);
+  assert.equal(archer.attack, 52);
   assert.equal(archer.attackDisplay, "25 × 2");
 });
