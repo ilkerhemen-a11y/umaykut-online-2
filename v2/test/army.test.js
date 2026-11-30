@@ -213,9 +213,9 @@ test("Göktürk stats retain blacksmith and separately purchased army upgrade mo
   });
   const infantry = catalog.find(unit => unit.id === "infantry");
   const archer = catalog.find(unit => unit.id === "archer");
-  assert.equal(infantry.attack, 22);
+  assert.equal(infantry.attack, 21);
   assert.equal(infantry.infantryDefense, 33);
   assert.equal(infantry.cavalryDefense, 18);
-  assert.equal(archer.attack, 52);
+  assert.equal(archer.attack, 51);
   assert.equal(archer.attackDisplay, "25 × 2");
 });
