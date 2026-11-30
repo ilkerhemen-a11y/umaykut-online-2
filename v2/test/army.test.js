@@ -176,3 +176,46 @@ test("recruitment accepts batches above 100 and charges the exact resource cost"
   assert.equal(body.workerConsumingUnits, 150);
   assert.equal(body.idleWorkers, 4850);
 });
+
+test("Göktürk troop catalog matches the supplied attack and defense table exactly", () => {
+  const buildings = {
+    barracks: { level: 10 },
+    archery: { level: 10 },
+    stable: { level: 10 },
+    blacksmith: { level: 1 }
+  };
+  const catalog = getTroopCatalog("gokturk", buildings);
+  const expected = [
+    ["Çeri", 20, 30, 15, "barracks", 1, null],
+    ["Yaycı", 50, 100, 30, "archery", 1, "25 × 2"],
+    ["Muhafız", 10, 20, 150, "barracks", 5, null],
+    ["Alp", 100, 80, 40, "barracks", 10, null],
+    ["Börü", 40, 140, 50, "stable", 1, null],
+    ["Atlı Okçu", 110, 50, 50, "stable", 5, null],
+    ["Süvari", 150, 110, 110, "stable", 10, null]
+  ];
+  assert.equal(catalog.length, expected.length);
+  for (const [index, [name, attack, infantryDefense, cavalryDefense, building, requiredLevel, attackDisplay]] of expected.entries()) {
+    const unit = catalog[index];
+    assert.equal(unit.name, name);
+    assert.equal(unit.attack, attack);
+    assert.equal(unit.infantryDefense, infantryDefense);
+    assert.equal(unit.cavalryDefense, cavalryDefense);
+    assert.equal(unit.building, building);
+    assert.equal(unit.requiredLevel, requiredLevel);
+    assert.equal(unit.attackDisplay, attackDisplay);
+  }
+});
+
+test("Göktürk stats retain blacksmith and separately purchased army upgrade modifiers", () => {
+  const catalog = getTroopCatalog("gokturk", { barracks: { level: 10 }, archery: { level: 10 }, stable: { level: 10 }, blacksmith: { level: 2 } }, {
+    infantryAttack: 1, infantryDefense: 2, cavalryDefense: 3
+  });
+  const infantry = catalog.find(unit => unit.id === "infantry");
+  const archer = catalog.find(unit => unit.id === "archer");
+  assert.equal(infantry.attack, 22);
+  assert.equal(infantry.infantryDefense, 33);
+  assert.equal(infantry.cavalryDefense, 18);
+  assert.equal(archer.attack, 52);
+  assert.equal(archer.attackDisplay, "25 × 2");
+});
