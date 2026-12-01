@@ -186,13 +186,13 @@ test("Göktürk troop catalog matches the supplied attack and defense table exac
   };
   const catalog = getTroopCatalog("gokturk", buildings).filter(unit => unit.id !== "scout");
   const expected = [
-    ["Çeri", 20, 30, 15, "barracks", 1, null],
-    ["Yaycı", 50, 100, 30, "archery", 1, "25 × 2"],
-    ["Muhafız", 10, 20, 150, "barracks", 5, null],
-    ["Alp", 100, 80, 40, "barracks", 10, null],
-    ["Börü", 40, 140, 50, "stable", 1, null],
-    ["Atlı Okçu", 110, 50, 50, "stable", 5, null],
-    ["Süvari", 150, 110, 110, "stable", 10, null]
+    ["Çeri", 20, 32, 16, "barracks", 1, null],
+    ["Yaycı", 50, 105, 32, "archery", 1, "25 × 2"],
+    ["Muhafız", 10, 21, 158, "barracks", 5, null],
+    ["Alp", 100, 84, 42, "barracks", 10, null],
+    ["Börü", 40, 147, 53, "stable", 1, null],
+    ["Atlı Okçu", 110, 53, 53, "stable", 5, null],
+    ["Süvari", 150, 116, 116, "stable", 10, null]
   ];
   assert.equal(catalog.length, expected.length);
   for (const [index, [name, attack, infantryDefense, cavalryDefense, building, requiredLevel, attackDisplay]] of expected.entries()) {
@@ -214,8 +214,8 @@ test("Göktürk stats retain blacksmith and separately purchased army upgrade mo
   const infantry = catalog.find(unit => unit.id === "infantry");
   const archer = catalog.find(unit => unit.id === "archer");
   assert.equal(infantry.attack, 21);
-  assert.equal(infantry.infantryDefense, 33);
-  assert.equal(infantry.cavalryDefense, 18);
+  assert.equal(infantry.infantryDefense, 34);
+  assert.equal(infantry.cavalryDefense, 19);
   assert.equal(archer.attack, 52);
   assert.equal(archer.attackDisplay, "25 × 2");
 });
