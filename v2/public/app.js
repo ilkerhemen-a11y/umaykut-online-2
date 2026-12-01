@@ -1187,6 +1187,7 @@ function renderArmyUnitDetail(unitId){
   ["Saldırı gücü",statWithBonus(attackBase,attackBonus)],
   ["Piyade savunması",statWithBonus(infantryDefenseBase,infantryDefenseBonus)],
   ["Süvari savunması",statWithBonus(cavalryDefenseBase,cavalryDefenseBonus)],
+  ["Can (HP)",unit.maxHp],
   ["Hız",unit.speed],
   ["Taşıma kapasitesi",unit.carry]
  ].forEach(([label,value])=>{
