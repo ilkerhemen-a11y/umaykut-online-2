@@ -26,11 +26,11 @@ test("army upgrades add attack and both defense bonuses to troop catalog without
   const infantry = catalog.find(unit => unit.id === "infantry");
   const cavalry = catalog.find(unit => unit.id === "light_cavalry");
   assert.equal(infantry.attack, 18);
-  assert.equal(infantry.infantryDefense, 22);
+  assert.equal(infantry.infantryDefense, 23);
   assert.equal(infantry.cavalryDefense, 14);
-  assert.equal(cavalry.attack, 20);
-  assert.equal(cavalry.infantryDefense, 52);
-  assert.equal(cavalry.cavalryDefense, 144);
+  assert.equal(cavalry.attack, 21);
+  assert.equal(cavalry.infantryDefense, 54);
+  assert.equal(cavalry.cavalryDefense, 148);
 });
 
 test("troop recruitment endpoint is available again and validates service configuration", async () => {
