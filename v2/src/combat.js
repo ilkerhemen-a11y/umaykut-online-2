@@ -185,8 +185,10 @@ export function resolveScoutClash({ attackerScouts, defenderScouts }) {
   const defenders = validNonNegativeInteger(defenderScouts, "Savunan casus sayısı");
   const attackerSurvivors = Math.max(0, attackers - defenders);
   const defenderSurvivors = Math.max(0, defenders - attackers);
-  const attackerLosses = attackers > defenders ? 0 : attackers;
-  const defenderLosses = defenders > attackers ? attackers : defenders;
+  // Each opposing scout eliminates one scout; the numerical difference survives.
+  const casualties = Math.min(attackers, defenders);
+  const attackerLosses = casualties;
+  const defenderLosses = casualties;
   const informationGathered = attackers > defenders;
   return {
     attackerScouts: attackers,
