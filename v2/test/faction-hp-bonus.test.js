@@ -4,7 +4,7 @@ import { resolveBattle } from "../src/combat.js";
 import { FACTIONS } from "../src/army.js";
 
 const troops = { infantry: 1000 };
-const catalog = [{ id: "infantry", building: "barracks", attack: 100, infantryDefense: 100, cavalryDefense: 100, carry: 0 }];
+const catalog = [{ id: "infantry", building: "barracks", attack: 100, infantryDefense: 20, cavalryDefense: 20, carry: 0 }];
 const resources = { gold: 0, wood: 0, food: 0, stone: 0, iron: 0 };
 
 function battle(attackerMaxHpPercent = 0, defenderMaxHpPercent = 0) {
