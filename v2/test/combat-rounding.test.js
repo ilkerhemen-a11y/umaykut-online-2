@@ -20,3 +20,45 @@ test("karma piyade-atlı savunma gücünü tam sayıya yuvarlar", () => {
   assert.equal(result.defensePower, 5);
   assert.equal(Number.isSafeInteger(result.defensePower), true);
 });
+
+test("casuslar genel saldırı ve savunma gücüne veya kayıplara katılmaz", () => {
+  const result = resolveBattle({
+    attackerTroops: { scout: 5, infantry: 10 },
+    defenderTroops: { scout: 4, guard: 1 },
+    attackerCatalog: [
+      { id: "scout", building: "barracks", attack: 999, carry: 0 },
+      { id: "infantry", building: "barracks", attack: 10, carry: 5 }
+    ],
+    defenderCatalog: [
+      { id: "scout", building: "barracks", infantryDefense: 999, cavalryDefense: 999, carry: 0 },
+      { id: "guard", building: "barracks", infantryDefense: 10, cavalryDefense: 10, carry: 0 }
+    ],
+    defenderResources: { gold: 0, wood: 0, food: 0, stone: 0, iron: 0 },
+    wallLevel: 1
+  });
+
+  assert.equal(result.attackPower, 100);
+  assert.equal(result.defensePower, 10);
+  assert.equal(result.attackerLosses.scout, 0);
+  assert.equal(result.attackerSurvivors.scout, 5);
+  assert.equal(result.defenderLosses.scout, 0);
+  assert.equal(result.defenderSurvivors.scout, 4);
+});
+
+test("yalnızca casuslardan oluşan kuvvetler genel savaşta kayıp vermez", () => {
+  const result = resolveBattle({
+    attackerTroops: { scout: 3 },
+    defenderTroops: { scout: 2 },
+    attackerCatalog: [{ id: "scout", building: "barracks", attack: 999, carry: 0 }],
+    defenderCatalog: [{ id: "scout", building: "barracks", infantryDefense: 999, cavalryDefense: 999, carry: 0 }],
+    defenderResources: { gold: 0, wood: 0, food: 0, stone: 0, iron: 0 },
+    wallLevel: 1
+  });
+
+  assert.equal(result.attackPower, 0);
+  assert.equal(result.defensePower, 0);
+  assert.deepEqual(result.attackerSurvivors, { scout: 3 });
+  assert.deepEqual(result.defenderSurvivors, { scout: 2 });
+  assert.equal(result.attackerLostCount, 0);
+  assert.equal(result.defenderLostCount, 0);
+});
