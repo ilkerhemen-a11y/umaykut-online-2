@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { resolveBattle } from "../src/combat.js";
+import { resolveBattle, resolveScoutClash } from "../src/combat.js";
+import { FACTIONS, getTroopCatalog } from "../src/army.js";
 
 test("karma piyade-atlı savunma gücünü tam sayıya yuvarlar", () => {
   const result = resolveBattle({
@@ -61,4 +62,46 @@ test("yalnızca casuslardan oluşan kuvvetler genel savaşta kayıp vermez", () 
   assert.deepEqual(result.defenderSurvivors, { scout: 2 });
   assert.equal(result.attackerLostCount, 0);
   assert.equal(result.defenderLostCount, 0);
+});
+
+
+test("casus çatışmasında 100'e karşı 25 casus: iki taraf da 25 kaybeder", () => {
+  const result = resolveScoutClash({ attackerScouts: 100, defenderScouts: 25 });
+  assert.equal(result.attackerLosses, 25);
+  assert.equal(result.defenderLosses, 25);
+  assert.equal(result.attackerSurvivors, 75);
+  assert.equal(result.defenderSurvivors, 0);
+  assert.equal(result.informationGathered, true);
+});
+
+test("casus çatışmasında sayıca az tarafın tamamı kaybedilir, fark hayatta kalır", () => {
+  const result = resolveScoutClash({ attackerScouts: 20, defenderScouts: 35 });
+  assert.equal(result.attackerLosses, 20);
+  assert.equal(result.defenderLosses, 20);
+  assert.equal(result.attackerSurvivors, 0);
+  assert.equal(result.defenderSurvivors, 15);
+  assert.equal(result.informationGathered, false);
+});
+
+test("devlet bonusları onaylanan oranlarla birlik kataloğuna uygulanır", () => {
+  const gokturk = getTroopCatalog("gokturk");
+  const hun = getTroopCatalog("hun");
+  const seljuk = getTroopCatalog("seljuk");
+
+  assert.deepEqual(FACTIONS.gokturk.bonuses, {
+    attackPercent: 0, defensePercent: 5, maxHpPercent: 3, movementSpeedPercent: 0
+  });
+  assert.deepEqual(FACTIONS.hun.bonuses, {
+    attackPercent: 5, defensePercent: 0, maxHpPercent: 0, movementSpeedPercent: 3
+  });
+  assert.deepEqual(FACTIONS.seljuk.bonuses, {
+    attackPercent: 3, defensePercent: 3, maxHpPercent: 2, movementSpeedPercent: 0
+  });
+
+  assert.equal(gokturk.find(unit => unit.id === "infantry").attack, 30);
+  assert.equal(gokturk.find(unit => unit.id === "infantry").infantryDefense, 25);
+  assert.equal(hun.find(unit => unit.id === "infantry").attack, 37);
+  assert.equal(hun.find(unit => unit.id === "light_cavalry").speed, 33);
+  assert.equal(seljuk.find(unit => unit.id === "infantry").attack, 15);
+  assert.equal(seljuk.find(unit => unit.id === "infantry").infantryDefense, 21);
 });
