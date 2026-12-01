@@ -205,6 +205,7 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   const script=await fetch(base+"/app.js?v=20261124-coordinate-inspector-1");
   assert.equal(script.status,200);
   const appScript=await script.text();
+  assert.match(appScript,/const BUILDING_ART=\{\s*"1":"\/assets\/seljuk-center-hero\.svg"/,"dynamic building refresh keeps the large central palace artwork");
   assert.doesNotMatch(appScript,/mapHeading\.after\(bottomNav\)/);
   assert.doesNotMatch(appScript,/mapView\.insertBefore\(bottomNav,mapView\.firstChild\)/);
   assert.match(appScript,/Keep the main navigation in its original document position/);
