@@ -1,5 +1,5 @@
 import { resolveBattle } from "./combat.js";
-import { getTroopCatalog } from "./army.js";
+import { FACTIONS, getTroopCatalog } from "./army.js";
 
 const POLL_INTERVAL_MS = 5_000;
 const BATCH_SIZE = 25;
@@ -84,7 +84,9 @@ async function resolveRaid(pool, raidId) {
       attackerCatalog,
       defenderCatalog,
       defenderResources: parseJson(defender.resources, {}),
-      wallLevel: wall.level
+      wallLevel: wall.level,
+      attackerMaxHpPercent: FACTIONS[attacker.faction_id]?.bonuses.maxHpPercent || 0,
+      defenderMaxHpPercent: FACTIONS[defender.faction_id]?.bonuses.maxHpPercent || 0
     });
     const report = {
       resolvedAt: new Date().toISOString(),
