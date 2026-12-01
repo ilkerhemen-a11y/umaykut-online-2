@@ -90,6 +90,30 @@ function troopPower(troops, catalog, mode, opposingTroops = {}, opposingCatalog 
     return sum + amount * effectiveDefense;
   }, 0));
 }
+function averageTroopHp(troops, catalog) {
+  const units = new Map(catalog.map(unit => [unit.id, unit]));
+  let total = 0;
+  let health = 0;
+  for (const [id, raw] of Object.entries(troops || {})) {
+    if (id === SCOUT_UNIT_ID) continue;
+    const count = validNonNegativeInteger(raw, "Asker sayısı");
+    if (!count) continue;
+    const rawHp = Number(units.get(id)?.maxHp ?? 100);
+    const maxHp = Number.isFinite(rawHp) && rawHp > 0 ? rawHp : 100;
+    total += count;
+    health += count * maxHp;
+  }
+  return total ? health / total : 100;
+}
+
+function lossesAfterHpBonus(baseLossCount, troops, catalog) {
+  const averageHp = averageTroopHp(troops, catalog);
+  const total = troopTotals(troops);
+  // Existing casualty formulas express damage in 100-HP soldier equivalents.
+  // Higher max HP therefore absorbs more damage before a soldier is lost.
+  return Math.min(total, Math.floor(baseLossCount * 100 / averageHp));
+}
+
 function splitLosses(troops, lossCount) {
   const entries = Object.entries(troops || {});
   const combatEntries = entries.filter(([id]) => id !== SCOUT_UNIT_ID);
@@ -123,10 +147,14 @@ export function resolveBattle({ attackerTroops, defenderTroops, attackerCatalog,
   const wall = resolveVillageDamage({ attackPower, defensePower, wallLevel });
   const attackerCount = troopTotals(attackerTroops);
   const defenderCount = troopTotals(defenderTroops);
-  const attackerLossCount = attackPower + defensePower === 0 ? 0 :
+  const attackerBaseLossCount = attackPower + defensePower === 0 ? 0 :
     Math.min(attackerCount, Math.floor(attackerCount * Math.min(0.9, defensePower / (attackPower + defensePower) * 0.65)));
-  const defenderLossCount = wall.damageAfterWall + defensePower === 0 ? 0 :
+  const defenderBaseLossCount = wall.damageAfterWall + defensePower === 0 ? 0 :
     Math.min(defenderCount, Math.floor(defenderCount * Math.min(0.9, wall.damageAfterWall / (wall.damageAfterWall + defensePower) * 0.85)));
+  const attackerAverageHp = averageTroopHp(attackerTroops, attackerCatalog);
+  const defenderAverageHp = averageTroopHp(defenderTroops, defenderCatalog);
+  const attackerLossCount = lossesAfterHpBonus(attackerBaseLossCount, attackerTroops, attackerCatalog);
+  const defenderLossCount = lossesAfterHpBonus(defenderBaseLossCount, defenderTroops, defenderCatalog);
   const attacker = splitLosses(attackerTroops, attackerLossCount);
   const defender = splitLosses(defenderTroops, defenderLossCount);
   const attackerUnits = new Map(attackerCatalog.map(unit => [unit.id, unit]));
@@ -140,7 +168,7 @@ export function resolveBattle({ attackerTroops, defenderTroops, attackerCatalog,
   return {
     winner, resultCode,
     outcomeText: winner === "attacker" ? "Saldıran taraf kazandı" : "Savunan taraf köyünü korudu",
-    attackPower, defensePower, ...wall,
+    attackPower, defensePower, attackerAverageHp, defenderAverageHp, ...wall,
     attackerLosses: attacker.losses, attackerSurvivors: attacker.survivors, attackerLostCount: attacker.totalLosses,
     defenderLosses: defender.losses, defenderSurvivors: defender.survivors, defenderLostCount: defender.totalLosses,
     carryCapacity, loot: protectedLoot.loot, protectedResources: protectedLoot.protectedResources,
