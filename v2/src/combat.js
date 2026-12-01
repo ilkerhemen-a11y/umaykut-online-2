@@ -2,6 +2,7 @@ const RESOURCE_KEYS = Object.freeze(["gold", "wood", "food", "stone", "iron"]);
 const MAX_WALL_LEVEL = 10;
 const DEFENSE_PER_LEVEL = 5;
 const SHELTER_PER_LEVEL = 500;
+const SCOUT_UNIT_ID = "scout";
 
 function validNonNegativeInteger(value, name) {
   const number = Number(value);
@@ -50,22 +51,29 @@ export function resolveVillageDamage({ attackPower, defensePower = 0, wallLevel 
  */
 
 function troopTotals(troops) {
-  return Object.values(troops || {}).reduce((sum, value) => sum + validNonNegativeInteger(value, "Asker sayısı"), 0);
+  return Object.entries(troops || {}).reduce((sum, [id, value]) => {
+    const amount = validNonNegativeInteger(value, "Asker sayısı");
+    return sum + (id === SCOUT_UNIT_ID ? 0 : amount);
+  }, 0);
 }
+
 function troopPower(troops, catalog, mode, opposingTroops = {}, opposingCatalog = []) {
   const units = new Map(catalog.map(unit => [unit.id, unit]));
   if (mode === "attack") {
     return Object.entries(troops || {}).reduce((sum, [id, count]) => {
+      const amount = validNonNegativeInteger(count, "Asker sayısı");
+      if (id === SCOUT_UNIT_ID) return sum;
       const unit = units.get(id);
-      return sum + (unit ? validNonNegativeInteger(count, "Asker sayısı") * Number(unit.attack || 0) : 0);
+      return sum + (unit ? amount * Number(unit.attack || 0) : 0);
     }, 0);
   }
   const opposingUnits = new Map(opposingCatalog.map(unit => [unit.id, unit]));
   let infantry = 0, cavalry = 0;
   for (const [id, count] of Object.entries(opposingTroops || {})) {
+    const amount = validNonNegativeInteger(count, "Saldıran asker sayısı");
+    if (id === SCOUT_UNIT_ID) continue;
     const unit = opposingUnits.get(id);
     if (!unit) continue;
-    const amount = validNonNegativeInteger(count, "Saldıran asker sayısı");
     if (unit.building === "stable") cavalry += amount;
     else infantry += amount;
   }
@@ -74,37 +82,45 @@ function troopPower(troops, catalog, mode, opposingTroops = {}, opposingCatalog 
   const cavalryShare = totalOpposing ? cavalry / totalOpposing : 0.5;
   // Weighted infantry/cavalry defense can be fractional; battle power is an integer game stat.
   return Math.round(Object.entries(troops || {}).reduce((sum, [id, count]) => {
+    const amount = validNonNegativeInteger(count, "Asker sayısı");
+    if (id === SCOUT_UNIT_ID) return sum;
     const unit = units.get(id);
     if (!unit) return sum;
     const effectiveDefense = Number(unit.infantryDefense || 0) * infantryShare +
       Number(unit.cavalryDefense || 0) * cavalryShare;
-    return sum + validNonNegativeInteger(count, "Asker sayısı") * effectiveDefense;
+    return sum + amount * effectiveDefense;
   }, 0));
 }
+
 function splitLosses(troops, lossCount) {
   const entries = Object.entries(troops || {});
-  const total = troopTotals(troops);
-  let remainingLoss = Math.min(total, lossCount);
-  const result = {};
-  for (let i = 0; i < entries.length; i++) {
-    const [id, raw] = entries[i];
+  const combatEntries = entries.filter(([id]) => id !== SCOUT_UNIT_ID);
+  let remainingLoss = Math.min(troopTotals(troops), lossCount);
+  const result = Object.fromEntries(
+    entries.filter(([id]) => id === SCOUT_UNIT_ID).map(([id]) => [id, 0])
+  );
+  for (let i = 0; i < combatEntries.length; i++) {
+    const [id, raw] = combatEntries[i];
     const count = validNonNegativeInteger(raw, "Asker sayısı");
-    const loss = i === entries.length - 1
+    const loss = i === combatEntries.length - 1
       ? Math.min(count, remainingLoss)
-      : Math.min(count, Math.floor(lossCount * count / Math.max(1, total)));
+      : Math.min(count, Math.floor(lossCount * count / Math.max(1, troopTotals(troops))));
     result[id] = loss;
     remainingLoss -= loss;
   }
   // Distribute rounding remainder without ever exceeding a unit stack.
-  for (const [id, raw] of entries) {
+  for (const [id, raw] of combatEntries) {
     if (remainingLoss <= 0) break;
     const extra = Math.min(raw - result[id], remainingLoss);
     result[id] += extra;
     remainingLoss -= extra;
   }
-  const survivors = Object.fromEntries(entries.map(([id, count]) => [id, count - result[id]]).filter(([, count]) => count > 0));
+  const survivors = Object.fromEntries(entries.map(([id, count]) => [
+    id, validNonNegativeInteger(count, "Asker sayısı") - (result[id] || 0)
+  ]).filter(([, count]) => count > 0));
   return { losses: result, survivors, totalLosses: Object.values(result).reduce((sum, n) => sum + n, 0) };
 }
+
 export function resolveBattle({ attackerTroops, defenderTroops, attackerCatalog, defenderCatalog, defenderResources, wallLevel = 1 }) {
   const attackPower = troopPower(attackerTroops, attackerCatalog, "attack");
   const defensePower = troopPower(defenderTroops, defenderCatalog, "defense", attackerTroops, attackerCatalog);
@@ -159,7 +175,6 @@ export function resolveProtectedLoot({ defenderResources, requestedLoot, wallLev
   }
   return { protectedResources, loot, remainingResources, shelterCapacity };
 }
-
 
 /**
  * Scout-vs-scout resolution. No other troop type, wall, or random roll can
