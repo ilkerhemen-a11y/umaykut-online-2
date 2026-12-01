@@ -91,9 +91,10 @@ export function getTroopCatalog(factionId, buildings = {}, storedUpgrades = {}) 
     const infantryDefense = Math.round(unit.infantryDefense * factionDefenseMultiplier * blacksmithMultiplier) + upgrades.infantryDefense;
     const cavalryDefense = Math.round(unit.cavalryDefense * factionDefenseMultiplier * blacksmithMultiplier) + upgrades.cavalryDefense;
     const speed = Math.round(unit.speed * factionSpeedMultiplier);
+    const maxHp = Math.round(100 * (1 + factionBonuses.maxHpPercent / 100));
     return {
       id, name: unit.name, icon: unit.icon, attackDisplay: unit.attackDisplay || null, building: requiredBuilding,
-      requiredLevel, unlocked: level >= requiredLevel, requiresHorse: HORSE_UNITS.has(id), workersPerUnit: HORSE_UNITS.has(id) ? 0 : 1,
+      requiredLevel, unlocked: level >= requiredLevel, maxHp, requiresHorse: HORSE_UNITS.has(id), workersPerUnit: HORSE_UNITS.has(id) ? 0 : 1,
       buildingLevel: level, attack, infantryDefense, cavalryDefense, speed, carry: unit.carry, cost: { ...base.cost },
       blacksmithLevel, blacksmithBonusPercent: (blacksmithLevel - 1) * 2,
       armyUpgradeBonuses: { infantryAttack: attackBonus, infantryDefense: upgrades.infantryDefense, cavalryDefense: upgrades.cavalryDefense }
