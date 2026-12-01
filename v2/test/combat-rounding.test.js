@@ -44,7 +44,27 @@ test("faction bonuses match approved percentages",()=>{
  assert.deepEqual(FACTIONS.gokturk.bonuses,{attackPercent:0,defensePercent:5,maxHpPercent:3,movementSpeedPercent:0});
  assert.deepEqual(FACTIONS.hun.bonuses,{attackPercent:5,defensePercent:0,maxHpPercent:0,movementSpeedPercent:3});
  assert.deepEqual(FACTIONS.seljuk.bonuses,{attackPercent:3,defensePercent:3,maxHpPercent:2,movementSpeedPercent:0});
+ assert.equal(g.find(u=>u.id==="infantry").maxHp,103);assert.equal(h.find(u=>u.id==="infantry").maxHp,100);assert.equal(s.find(u=>u.id==="infantry").maxHp,102);
  assert.equal(g.find(u=>u.id==="infantry").attack,20);assert.equal(g.find(u=>u.id==="infantry").infantryDefense,32);
  assert.equal(h.find(u=>u.id==="infantry").attack,37);assert.equal(h.find(u=>u.id==="light_cavalry").speed,33);
  assert.equal(s.find(u=>u.id==="infantry").attack,15);assert.equal(s.find(u=>u.id==="infantry").infantryDefense,21);
+});
+
+
+test("HP bonus reduces actual battle casualties", () => {
+ const makeBattle = hp => resolveBattle({
+  attackerTroops:{infantry:100}, defenderTroops:{guard:100},
+  attackerCatalog:[{id:"infantry",building:"barracks",attack:10,carry:0,maxHp:hp}],
+  defenderCatalog:[{id:"guard",building:"barracks",infantryDefense:5,cavalryDefense:5,carry:0,maxHp:hp}],
+  defenderResources:{gold:0,wood:0,food:0,stone:0,iron:0},wallLevel:1
+ });
+ const baseline=makeBattle(100),gokturk=makeBattle(103),seljuk=makeBattle(102);
+ assert.equal(baseline.attackerLostCount,21);
+ assert.equal(gokturk.attackerLostCount,20);
+ assert.equal(seljuk.attackerLostCount,20);
+ assert.equal(baseline.defenderLostCount,41);
+ assert.equal(gokturk.defenderLostCount,39);
+ assert.equal(seljuk.defenderLostCount,40);
+ assert.ok(gokturk.defenderLostCount < baseline.defenderLostCount);
+ assert.ok(seljuk.defenderLostCount <= baseline.defenderLostCount);
 });
