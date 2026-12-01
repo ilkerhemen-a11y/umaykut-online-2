@@ -121,16 +121,21 @@ function splitLosses(troops, lossCount) {
   return { losses: result, survivors, totalLosses: Object.values(result).reduce((sum, n) => sum + n, 0) };
 }
 
-export function resolveBattle({ attackerTroops, defenderTroops, attackerCatalog, defenderCatalog, defenderResources, wallLevel = 1 }) {
+export function resolveBattle({ attackerTroops, defenderTroops, attackerCatalog, defenderCatalog, defenderResources, wallLevel = 1, attackerMaxHpPercent = 0, defenderMaxHpPercent = 0 }) {
   const attackPower = troopPower(attackerTroops, attackerCatalog, "attack");
   const defensePower = troopPower(defenderTroops, defenderCatalog, "defense", attackerTroops, attackerCatalog);
   const wall = resolveVillageDamage({ attackPower, defensePower, wallLevel });
   const attackerCount = troopTotals(attackerTroops);
   const defenderCount = troopTotals(defenderTroops);
-  const attackerLossCount = attackPower + defensePower === 0 ? 0 :
+  const attackerHpBonus = validNonNegativeInteger(attackerMaxHpPercent, "Saldıran azami HP bonusu");
+  const defenderHpBonus = validNonNegativeInteger(defenderMaxHpPercent, "Savunan azami HP bonusu");
+  const attackerBaseLossCount = attackPower + defensePower === 0 ? 0 :
     Math.min(attackerCount, Math.floor(attackerCount * Math.min(0.9, defensePower / (attackPower + defensePower) * 0.65)));
-  const defenderLossCount = wall.damageAfterWall + defensePower === 0 ? 0 :
+  const defenderBaseLossCount = wall.damageAfterWall + defensePower === 0 ? 0 :
     Math.min(defenderCount, Math.floor(defenderCount * Math.min(0.9, wall.damageAfterWall / (wall.damageAfterWall + defensePower) * 0.85)));
+  // Max-HP bonuses represent durability: the same incoming battle losses are reduced by the bonus percentage.
+  const attackerLossCount = Math.floor(attackerBaseLossCount * 100 / (100 + attackerHpBonus));
+  const defenderLossCount = Math.floor(defenderBaseLossCount * 100 / (100 + defenderHpBonus));
   const attacker = splitLosses(attackerTroops, attackerLossCount);
   const defender = splitLosses(defenderTroops, defenderLossCount);
   const attackerUnits = new Map(attackerCatalog.map(unit => [unit.id, unit]));
