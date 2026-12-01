@@ -1102,13 +1102,14 @@ function activeFactionId(){return ["gokturk","hun","seljuk"].includes(shell.data
 function applyTroopPortrait(node,unitId,factionId=activeFactionId()){
  const faction=["gokturk","hun","seljuk"].includes(factionId)?factionId:"gokturk";
  node.classList.add("troop-portrait-sprite");
+ const isScout=unitId==="scout";
  const factionPortraitFile=faction==="hun"?hunTroopPortraitFiles[unitId]:faction==="seljuk"?seljukTroopPortraitFiles[unitId]:null;
  const useFactionPortrait=Boolean(factionPortraitFile);
- const portraitUrl=useFactionPortrait?'/assets/factions/'+factionPortraitFile:'/assets/soldiers/soldier-sprite.webp';
+ const portraitUrl=isScout?'/assets/factions/IMG_20261201_100645.jpg':useFactionPortrait?'/assets/factions/'+factionPortraitFile:'/assets/soldiers/soldier-sprite.webp';
  node.style.setProperty("--unit-portrait",'url("'+portraitUrl+'")');
- node.style.setProperty("--unit-size",useFactionPortrait?"cover":"400% 200%");
- node.style.setProperty("--unit-position",useFactionPortrait?"center":(troopPortraitPositions[unitId]||"0% 0%"));
- const tint=faction==="hun"&&!useFactionPortrait?"sepia(.34) saturate(1.55) hue-rotate(315deg) contrast(1.04)":faction==="gokturk"?"saturate(1.12) hue-rotate(0deg)":"none";
+ node.style.setProperty("--unit-size",isScout||useFactionPortrait?"cover":"400% 200%");
+ node.style.setProperty("--unit-position",isScout||useFactionPortrait?"center":(troopPortraitPositions[unitId]||"0% 0%"));
+ const tint=isScout?"none":faction==="hun"&&!useFactionPortrait?"sepia(.34) saturate(1.55) hue-rotate(315deg) contrast(1.04)":faction==="gokturk"?"saturate(1.12) hue-rotate(0deg)":"none";
  node.style.setProperty("--unit-filter",tint);
  node.setAttribute("role","img");
  node.setAttribute("aria-label",faction+" "+(unitId||"")+" asker portresi");
@@ -2181,7 +2182,7 @@ async function loadWorldPlayers(){
   if(!scoutData.missions.length)scoutReportsList.append(Object.assign(document.createElement("p"),{textContent:"Henüz casus görevi bulunmuyor."}));
   scoutData.missions.forEach(mission=>{
    const card=document.createElement("article");card.className="world-raid-card scout-report-card";
-   const portrait=document.createElement("img");portrait.className="scout-portrait";portrait.src="/assets/IMG-20261117-WA9037.jpg";portrait.alt="Casus";
+   const portrait=document.createElement("img");portrait.className="scout-portrait";portrait.src="/assets/factions/IMG_20261201_100645.jpg";portrait.alt="Casus";
    const content=document.createElement("div");content.className="scout-report-content";
    const title=document.createElement("strong"),status=document.createElement("small");
    title.textContent=mission.defender_report?"Köyüne casus geldi: "+mission.attacker_village:"Casus: "+mission.defender_village;
