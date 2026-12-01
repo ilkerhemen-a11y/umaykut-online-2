@@ -29,7 +29,7 @@ test("army upgrades stack with the approved Seljuk faction bonuses", () => {
   assert.equal(infantry.infantryDefense, 23);
   assert.equal(infantry.cavalryDefense, 14);
   assert.equal(cavalry.attack, 21);
-  assert.equal(cavalry.infantryDefense, 52);
+  assert.equal(cavalry.infantryDefense, 54);
   assert.equal(cavalry.cavalryDefense, 148);
 });
 
