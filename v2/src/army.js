@@ -17,10 +17,10 @@ const UNIT_BASE = {
   mounted_archer: { name: "Atlı Okçu", icon: "🎯", building: "stable", level: 5, attack: 48, infantryDefense: 24, cavalryDefense: 20, speed: 16, carry: 55, cost: { wood: 75, food: 100, iron: 30, horses: 1 } },
   heavy_cavalry: { name: "Ağır Süvari", icon: "🐴", building: "stable", level: 10, attack: 76, infantryDefense: 48, cavalryDefense: 55, speed: 9, carry: 90, cost: { wood: 90, food: 130, iron: 100, gold: 15, horses: 2 } }
 };
-const FACTIONS = {
-  gokturk: { name: "Göktürk", bonuses: { archerAttack: 1, cavalrySpeed: 1, infantryDefense: 1 } },
-  hun: { name: "Hun", bonuses: { archerAttack: 1, cavalrySpeed: 1.15, infantryDefense: 1 } },
-  seljuk: { name: "Selçuklu", bonuses: { archerAttack: 1, cavalrySpeed: 1, infantryDefense: 1 } }
+export const FACTIONS = {
+  gokturk: { name: "Göktürk", bonuses: { attackPercent: 0, defensePercent: 5, maxHpPercent: 3, movementSpeedPercent: 0 } },
+  hun: { name: "Hun", bonuses: { attackPercent: 5, defensePercent: 0, maxHpPercent: 0, movementSpeedPercent: 3 } },
+  seljuk: { name: "Selçuklu", bonuses: { attackPercent: 3, defensePercent: 3, maxHpPercent: 2, movementSpeedPercent: 0 } }
 };
 const FACTION_UNITS = {
   gokturk: {
@@ -82,11 +82,15 @@ export function getTroopCatalog(factionId, buildings = {}, storedUpgrades = {}) 
     const blacksmithState = buildings.blacksmith || Object.values(buildings).find(item => item?.type === "blacksmith");
     const blacksmithLevel = Math.max(1, Math.min(10, Number(blacksmithState?.level) || 1));
     const blacksmithMultiplier = 1 + (blacksmithLevel - 1) * 0.02;
+    const factionBonuses = FACTIONS[faction].bonuses;
+    const factionAttackMultiplier = 1 + factionBonuses.attackPercent / 100;
+    const factionDefenseMultiplier = 1 + factionBonuses.defensePercent / 100;
+    const factionSpeedMultiplier = 1 + factionBonuses.movementSpeedPercent / 100;
     const attackBonus = HORSE_UNITS.has(id) ? 0 : upgrades.infantryAttack;
-    const attack = Math.round(unit.attack * blacksmithMultiplier) + attackBonus;
-    const infantryDefense = Math.round(unit.infantryDefense * blacksmithMultiplier) + upgrades.infantryDefense;
-    const cavalryDefense = Math.round(unit.cavalryDefense * blacksmithMultiplier) + upgrades.cavalryDefense;
-    const speed = Math.round(unit.speed);
+    const attack = Math.round(unit.attack * factionAttackMultiplier * blacksmithMultiplier) + attackBonus;
+    const infantryDefense = Math.round(unit.infantryDefense * factionDefenseMultiplier * blacksmithMultiplier) + upgrades.infantryDefense;
+    const cavalryDefense = Math.round(unit.cavalryDefense * factionDefenseMultiplier * blacksmithMultiplier) + upgrades.cavalryDefense;
+    const speed = Math.round(unit.speed * factionSpeedMultiplier);
     return {
       id, name: unit.name, icon: unit.icon, attackDisplay: unit.attackDisplay || null, building: requiredBuilding,
       requiredLevel, unlocked: level >= requiredLevel, requiresHorse: HORSE_UNITS.has(id), workersPerUnit: HORSE_UNITS.has(id) ? 0 : 1,

@@ -463,6 +463,10 @@ export function createServer({ pool = createPool(), sessionSecret = process.env.
           let attackPower=0,slowestSpeed=Infinity,total=0;
           for(const [unitId,raw] of Object.entries(input.troops)){
             const amount=Number(raw),unit=unitMap.get(unitId);
+            if(unitId==="scout"){
+              await client.query("ROLLBACK");inTx=false;
+              return sendJson(res,400,{error:"Casuslar genel saldırı emrine gönderilemez. Casus görevini kullanmalısın."});
+            }
             if(!unit||!Number.isSafeInteger(amount)||amount<0){
               await client.query("ROLLBACK");inTx=false;return sendJson(res,400,{error:"Gönderilen birlik bilgisi geçersiz."});
             }
