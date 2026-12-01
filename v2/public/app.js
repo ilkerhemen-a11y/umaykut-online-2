@@ -222,7 +222,7 @@ const BUILDING_SLOT_TYPES={
  "5":"school","6":"lumberyard","7":"temple","8":"market","9":"archery"
 };
 const BUILDING_ART={
- "1":"/assets/seljuk-center.svg",
+ "1":"/assets/seljuk-center-hero.svg",
  "2":"/assets/buildings/barracks-seljuk.svg",
  "3":"/assets/buildings/stable-seljuk.svg",
  "4":"/assets/buildings/blacksmith.svg",
