@@ -127,6 +127,15 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   assert.match(centerHeroSvg,/<title id="title">Selçuklu merkez sarayı<\/title>/);
   assert.match(centerHeroSvg,/id="tilework"/);
 
+  const blacksmithResponse=await fetch(base+"/assets/buildings/blacksmith.svg");
+  assert.equal(blacksmithResponse.status,200);
+  const blacksmithSvg=await blacksmithResponse.text();
+  assert.match(blacksmithSvg,/<title id="title">Selçuklu demircisi<\/title>/);
+  assert.match(blacksmithSvg,/id="chimney"/);
+  assert.match(blacksmithSvg,/id="forgeGlow"/);
+  assert.match(blacksmithSvg,/id="anvil"/);
+  assert.match(blacksmithSvg,/id="tiles"/);
+
   const expectedPositions=[["1",53.68,51.25],["2",42.23,38.35],["3",67.92,59.54],["4",24.62,53.54],["5",72.69,44.7],["6",28.04,43.46],["7",60.15,38.31],["8",45.03,58.37],["9",78.9,52.57]];
   // Check the actual CSS marker dimensions at 320px and 375px phone widths.
   const mobileLayouts=[
