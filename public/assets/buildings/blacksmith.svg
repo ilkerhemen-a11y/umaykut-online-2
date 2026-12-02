@@ -1,25 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Demirci">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="title desc">
+<title id="title">Selçuklu demircisi</title>
+<desc id="desc">İzometrik taş demirci atölyesi; kızıl kiremitli çatı, turkuaz çini kuşağı, yüksek baca, yanan ocak ve örs.</desc>
 <defs>
- <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e4d9b8"/><stop offset="1" stop-color="#93866b"/></linearGradient>
- <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#8b5650"/><stop offset="1" stop-color="#512f2b"/></linearGradient>
- <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#c9b47b"/><stop offset="1" stop-color="#77633e"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="stoneFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee2c4"/><stop offset=".58" stop-color="#c8b58e"/><stop offset="1" stop-color="#897454"/></linearGradient>
+ <linearGradient id="stoneSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c5b18b"/><stop offset="1" stop-color="#625039"/></linearGradient>
+ <linearGradient id="roofFront" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c66f4e"/><stop offset=".55" stop-color="#914632"/><stop offset="1" stop-color="#542d25"/></linearGradient>
+ <linearGradient id="roofSide" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b4a36"/><stop offset="1" stop-color="#432820"/></linearGradient>
+ <linearGradient id="turquoise" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#70c9bd"/><stop offset=".55" stop-color="#247e84"/><stop offset="1" stop-color="#103e49"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f6df98"/><stop offset="1" stop-color="#9a692d"/></linearGradient>
+ <radialGradient id="forgeGlow"><stop stop-color="#fff0a0"/><stop offset=".38" stop-color="#f28a32"/><stop offset="1" stop-color="#7b2d1c"/></radialGradient>
+ <pattern id="tiles" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 1 17 9 9 17 1 9Z" fill="none" stroke="#f0dba8" stroke-width="1.25"/><path d="M9 5 13 9 9 13 5 9Z" fill="none" stroke="#8dd2c7" stroke-width="1"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="edge" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#09120d" flood-opacity=".55"/></filter>
 </defs>
-<ellipse cx="120" cy="165" rx="94" ry="13" fill="#10180f" opacity=".4" filter="url(#shadow)"/>
-<path d="M25 143 120 177 215 143 120 111Z" fill="#8d815f" stroke="#514a37" stroke-width="3"/>
-<path d="M37 140 120 168 203 140 120 113Z" fill="url(#ground)" stroke="#d8c18b" stroke-width="2"/>
-<path d="M62 92 120 111 120 158 62 137Z" fill="#b9aa88" stroke="#554d3c" stroke-width="3"/>
-<path d="M120 111 178 92 178 137 120 158Z" fill="#817b69" stroke="#514b3d" stroke-width="3"/>
-<path d="M62 92 120 59 178 92 120 111Z" fill="url(#roof)" stroke="#4a392b" stroke-width="4"/>
-<path d="M62 92 120 111 120 121 62 101Z" fill="#512f2b" opacity=".75"/>
-<path d="M120 111 178 92 178 103 120 121Z" fill="#352e25" opacity=".45"/>
-<path d="M89 104 105 109 105 144 89 138Z" fill="#35463b" stroke="#e1d1a9" stroke-width="2"/>
-<path d="M137 105 153 100 153 137 137 143Z" fill="#344238" stroke="#d9c79c" stroke-width="2"/>
-<path d="M111 128 129 134 129 161 111 155Z" fill="#49372a" stroke="#d8c49a" stroke-width="2"/>
-<path d="M120 59 120 48 127 44 127 64Z" fill="#d8c59a" opacity=".9"/>
-<path d="M49 88 120 48 191 88" fill="none" stroke="#e4d2a6" stroke-width="4" stroke-linecap="round"/>
-<path d="M73 91 73 82 83 76 83 96M157 96 157 76 167 82 167 93" fill="none" stroke="#eadab5" stroke-width="3"/>
-<path d="M62 137 120 158 178 137" fill="none" stroke="#e8d7ad" stroke-width="2"/>
-<path d="M44 145 120 172 196 145" fill="none" stroke="#3f4d32" stroke-width="3"/>
-<text x="120" y="28" text-anchor="middle" fill="#f5e8c4" font-family="Georgia,serif" font-size="17" font-weight="bold" stroke="#332b20" stroke-width="3" paint-order="stroke">D</text>
+<ellipse cx="160" cy="210" rx="130" ry="18" fill="#07110b" opacity=".5" filter="url(#shadow)"/>
+<!-- Isometric stone foundation -->
+<path d="M20 166 160 220 300 166 160 112Z" fill="#4d412e" stroke="#2d291f" stroke-width="4"/>
+<path d="M35 162 160 209 285 162 160 121Z" fill="#c9b68e" stroke="#eee0b9" stroke-width="3"/>
+<path d="M35 162 160 209 160 220 20 166Z" fill="#796447"/>
+<path d="M160 209 285 162 300 166 160 220Z" fill="#55452f"/>
+<!-- Tall stone chimney behind the roof -->
+<g id="chimney" filter="url(#edge)">
+ <path d="M82 91V34L105 24V82Z" fill="url(#stoneFront)" stroke="#665239" stroke-width="3"/>
+ <path d="M105 24 124 31V89L105 82Z" fill="url(#stoneSide)" stroke="#51432f" stroke-width="3"/>
+ <path d="M77 35 103 22 129 31 105 45Z" fill="#d9c69e" stroke="#6a573a" stroke-width="3"/>
+ <path d="M76 42 106 53 130 43M82 59 105 69 124 61M82 77 105 86 124 78" fill="none" stroke="#8b7652" stroke-width="2"/>
+ <path d="M91 29V42M115 35V48" stroke="#f2e2bd" stroke-width="2" opacity=".7"/>
+ <path d="M89 17Q82 8 91 2M108 15Q119 5 112 -2" fill="none" stroke="#b9b5a3" stroke-width="5" stroke-linecap="round" opacity=".42"/>
+</g>
+<!-- Workshop walls -->
+<path d="M65 119 160 154 160 194 65 160Z" fill="url(#stoneFront)" stroke="#66543a" stroke-width="3"/>
+<path d="M160 154 255 119 255 160 160 194Z" fill="url(#stoneSide)" stroke="#51432f" stroke-width="3"/>
+<path d="M71 132 160 165 249 132V145L160 178 71 145Z" fill="url(#turquoise)" stroke="#e5d4a7" stroke-width="2"/>
+<path d="M71 132 160 165 249 132V145L160 178 71 145Z" fill="url(#tiles)" opacity=".92"/>
+<g fill="none" stroke="#f1e3c5" stroke-width="1.5" opacity=".65">
+ <path d="M79 151 151 177M79 159 151 185M169 177 241 151M169 185 241 159"/>
+</g>
+<!-- Broad tiled roof, two visible slopes -->
+<path d="M48 112 160 49 160 101 68 153Z" fill="url(#roofFront)" stroke="#512d25" stroke-width="4"/>
+<path d="M160 49 272 112 250 153 160 101Z" fill="url(#roofSide)" stroke="#422720" stroke-width="4"/>
+<path d="M48 112 160 49 272 112" fill="none" stroke="#f0d7a4" stroke-width="4" stroke-linecap="round"/>
+<path d="M58 112 160 59 261 112" fill="none" stroke="#e6a17b" stroke-width="2" opacity=".8"/>
+<path d="M48 112 160 49 160 101 68 153Z" fill="url(#tiles)" opacity=".85"/>
+<path d="M160 49 272 112 250 153 160 101Z" fill="url(#tiles)" opacity=".65"/>
+<g fill="none" stroke="#e7b08c" stroke-width="1.5" opacity=".58">
+ <path d="M78 95 78 139M103 81 103 126M128 67 128 112M151 54 151 106"/>
+ <path d="M177 59 177 110M202 73 202 123M227 87 227 138M251 101 251 151"/>
+</g>
+<!-- Stone corner supports and roof ridge -->
+<g fill="url(#stoneFront)" stroke="#66543a" stroke-width="2">
+ <path d="M58 119V96H70V106H82V89H94V128L76 139Z"/>
+ <path d="M226 139V89H238V106H250V96H262V119L244 139Z"/>
+</g>
+<path d="M160 49V32" stroke="#d8b35c" stroke-width="3"/>
+<path d="M160 32Q173 23 182 35Q169 43 160 32Z" fill="url(#gold)" stroke="#795523" stroke-width="1.5"/>
+<!-- Furnace opening and glowing coals -->
+<g filter="url(#edge)">
+ <path d="M91 159V139Q112 113 133 139V174L112 182Z" fill="#49372a" stroke="#ead8af" stroke-width="3"/>
+ <path d="M98 162V143Q112 126 126 143V171L112 176Z" fill="#241d18" stroke="#c69b58" stroke-width="2"/>
+ <path d="M102 164Q105 148 112 145Q120 151 122 165L112 171Z" fill="url(#forgeGlow)"/>
+ <path d="M108 160Q105 151 112 145Q119 153 115 162Q114 167 109 166Z" fill="#fff0a0"/>
+ <path d="M99 166 126 166" stroke="#e0bd75" stroke-width="2"/>
+ <path d="M94 174 112 181 130 174" fill="none" stroke="#e9d9b4" stroke-width="2"/>
+</g>
+<!-- Arched workshop entrance and side ventilation -->
+<path d="M183 185V158Q202 135 221 158V173L202 191Z" fill="#49372a" stroke="#ead8af" stroke-width="3"/>
+<path d="M190 181V160Q202 146 214 160V174L202 184Z" fill="#173c43" stroke="#c99d53" stroke-width="2"/>
+<path d="M202 150V181M190 166H214" stroke="#d9b56c" stroke-width="1.5"/>
+<path d="M232 139 243 135V151L232 155Z" fill="#153f48" stroke="#ead8af" stroke-width="2"/>
+<!-- Anvil on a separate stone block -->
+<g id="anvil" filter="url(#edge)">
+ <path d="M174 192 208 180 232 189 198 202Z" fill="#6d604c" stroke="#342f27" stroke-width="2"/>
+ <path d="M184 190 205 182 223 188 202 197Z" fill="#9b8a6b" stroke="#e0cfaa" stroke-width="1.5"/>
+ <path d="M187 183 196 179 204 180 211 176 226 181 217 186 207 185 202 191 190 190Z" fill="#303b3d" stroke="#d2c3a2" stroke-width="2"/>
+ <path d="M200 188 211 185 211 196 201 200Z" fill="#4c5655" stroke="#a99c7e" stroke-width="1.5"/>
+</g>
+<!-- Hammer, tongs and stacked iron bars -->
+<g stroke-linecap="round" stroke-linejoin="round">
+ <path d="M231 168 248 150" stroke="#77502f" stroke-width="5"/>
+ <path d="M241 146 253 150 248 157 236 153Z" fill="#687276" stroke="#d2c4a3" stroke-width="2"/>
+ <path d="M238 177 257 168" stroke="#b98b4c" stroke-width="3"/>
+ <path d="M254 164 262 169 256 177" fill="none" stroke="#6f7a78" stroke-width="2"/>
+ <path d="M47 181 69 189M51 175 73 183M55 169 77 177" stroke="#7d8580" stroke-width="4"/>
+</g>
+<!-- Gold geometric forge emblem -->
+<path d="M160 119 170 129 160 139 150 129Z" fill="url(#gold)" stroke="#795523" stroke-width="1.5"/>
+<path d="M160 123 166 129 160 135 154 129Z" fill="#1a6672"/>
 </svg>
