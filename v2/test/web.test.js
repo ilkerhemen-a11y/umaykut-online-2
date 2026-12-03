@@ -139,7 +139,7 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
   const schoolResponse=await fetch(base+"/assets/buildings/school.svg");
   assert.equal(schoolResponse.status,200);
   const schoolSvg=await schoolResponse.text();
-  assert.match(schoolSvg,/<title id="title">Selçuklu medresesi<\\/title>/);
+  assert.match(schoolSvg,/<title id="title">Selçuklu medresesi<\/title>/);
   assert.match(schoolSvg,/<desc id="desc">Turkuaz çinili anıtsal taç kapısı/);
   assert.match(schoolSvg,/id="tilework"/);
   assert.match(schoolSvg,/id="dome"/);
