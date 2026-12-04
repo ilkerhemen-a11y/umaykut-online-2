@@ -1,25 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Pazar">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 270" role="img" aria-labelledby="title desc">
+<title id="title">Selçuklu bedesteni</title>
+<desc id="desc">Turkuaz kubbeli taş bedesten, kemerli dükkânları ve kızıl-altın kumaş tenteleriyle izometrik Selçuklu pazarı.</desc>
 <defs>
- <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e4d9b8"/><stop offset="1" stop-color="#93866b"/></linearGradient>
- <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#a95f42"/><stop offset="1" stop-color="#663a2d"/></linearGradient>
- <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#c9b47b"/><stop offset="1" stop-color="#77633e"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eee0c1"/><stop offset=".58" stop-color="#c5b18a"/><stop offset="1" stop-color="#786344"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c9b58e"/><stop offset="1" stop-color="#625039"/></linearGradient>
+ <linearGradient id="teal" x2="0" y2="1"><stop stop-color="#9bd9cb"/><stop offset=".5" stop-color="#287c7c"/><stop offset="1" stop-color="#15434b"/></linearGradient>
+ <linearGradient id="cloth" x2="0" y2="1"><stop stop-color="#d88a4d"/><stop offset="1" stop-color="#873f2e"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#f7df9c"/><stop offset="1" stop-color="#9a682c"/></linearGradient>
+ <pattern id="tiles" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M10 1 19 10 10 19 1 10Z" fill="none" stroke="#f2dfb0" stroke-width="1.2"/><path d="M10 5 15 10 10 15 5 10Z" fill="none" stroke="#9cdbca"/></pattern>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+ <filter id="lift" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="3" stdDeviation="2" flood-color="#17130c" flood-opacity=".45"/></filter>
 </defs>
-<ellipse cx="120" cy="165" rx="94" ry="13" fill="#10180f" opacity=".4" filter="url(#shadow)"/>
-<path d="M25 143 120 177 215 143 120 111Z" fill="#8d815f" stroke="#514a37" stroke-width="3"/>
-<path d="M37 140 120 168 203 140 120 113Z" fill="url(#ground)" stroke="#d8c18b" stroke-width="2"/>
-<path d="M62 92 120 111 120 158 62 137Z" fill="#b9aa88" stroke="#554d3c" stroke-width="3"/>
-<path d="M120 111 178 92 178 137 120 158Z" fill="#817b69" stroke="#514b3d" stroke-width="3"/>
-<path d="M62 92 120 59 178 92 120 111Z" fill="url(#roof)" stroke="#4a392b" stroke-width="4"/>
-<path d="M62 92 120 111 120 121 62 101Z" fill="#663a2d" opacity=".75"/>
-<path d="M120 111 178 92 178 103 120 121Z" fill="#352e25" opacity=".45"/>
-<path d="M89 104 105 109 105 144 89 138Z" fill="#35463b" stroke="#e1d1a9" stroke-width="2"/>
-<path d="M137 105 153 100 153 137 137 143Z" fill="#344238" stroke="#d9c79c" stroke-width="2"/>
-<path d="M111 128 129 134 129 161 111 155Z" fill="#49372a" stroke="#d8c49a" stroke-width="2"/>
-<path d="M120 59 120 48 127 44 127 64Z" fill="#d8c59a" opacity=".9"/>
-<path d="M49 88 120 48 191 88" fill="none" stroke="#e4d2a6" stroke-width="4" stroke-linecap="round"/>
-<path d="M73 91 73 82 83 76 83 96M157 96 157 76 167 82 167 93" fill="none" stroke="#eadab5" stroke-width="3"/>
-<path d="M62 137 120 158 178 137" fill="none" stroke="#e8d7ad" stroke-width="2"/>
-<path d="M44 145 120 172 196 145" fill="none" stroke="#3f4d32" stroke-width="3"/>
-<text x="120" y="28" text-anchor="middle" fill="#f5e8c4" font-family="Georgia,serif" font-size="17" font-weight="bold" stroke="#332b20" stroke-width="3" paint-order="stroke">P</text>
+<ellipse cx="180" cy="235" rx="145" ry="19" fill="#0a120c" opacity=".48" filter="url(#shadow)"/>
+<path d="M18 190 180 251 342 190 180 129Z" fill="#51452f" stroke="#30291e" stroke-width="4"/>
+<path d="M34 187 180 239 326 187 180 137Z" fill="#cbb98f" stroke="#eee0bd" stroke-width="3"/>
+<path d="M34 187 180 239 180 251 18 190Z" fill="#786747"/><path d="M180 239 326 187 342 190 180 251Z" fill="#594a31"/>
+<path d="M55 185 180 229 305 185" fill="none" stroke="#f2e5c7" stroke-width="2" opacity=".7"/>
+<!-- Bedesten body -->
+<path d="M67 130 180 170 180 218 67 178Z" fill="url(#front)" stroke="#5d4d35" stroke-width="3"/>
+<path d="M180 170 293 130 293 178 180 218Z" fill="url(#side)" stroke="#4e412e" stroke-width="3"/>
+<path d="M67 143 180 183 293 143V156L180 197 67 156Z" fill="url(#teal)" stroke="#ead9b5" stroke-width="2"/>
+<path d="M67 143 180 183 293 143V156L180 197 67 156Z" fill="url(#tiles)"/>
+<path d="M65 129 180 87 295 129 180 171Z" fill="#786647" stroke="#453a29" stroke-width="4"/>
+<path d="M82 128 180 94 278 128 180 163Z" fill="#dfcfaa" stroke="#f2e5c8" stroke-width="2"/>
+<!-- Central turquoise dome -->
+<path d="M130 94Q133 52 180 35Q227 52 230 94L180 113Z" fill="url(#teal)" stroke="#554a36" stroke-width="3"/>
+<path d="M130 94Q133 52 180 35Q227 52 230 94L180 113Z" fill="url(#tiles)" opacity=".75"/>
+<path d="M180 35V23" stroke="#d8b15e" stroke-width="3"/><path d="M180 23Q192 17 198 26Q188 32 180 23Z" fill="url(#gold)" stroke="#765326"/>
+<path d="M124 94 180 114 236 94" fill="none" stroke="#f2dfb5" stroke-width="4"/>
+<!-- Shop arches on front -->
+<g filter="url(#lift)">
+ <path d="M82 175V151Q99 130 116 151V187Z" fill="#244a48" stroke="#eadbb9" stroke-width="3"/><path d="M89 176V154Q99 141 109 154V183Z" fill="#483b2a"/>
+ <path d="M130 192V169Q147 148 164 169V204Z" fill="#244a48" stroke="#eadbb9" stroke-width="3"/><path d="M137 193V172Q147 159 157 172V200Z" fill="#483b2a"/>
+ <path d="M184 204V169Q201 148 218 169V192Z" fill="#193c3e" stroke="#d8c69e" stroke-width="3"/><path d="M191 201V172Q201 159 211 172V194Z" fill="#483b2a"/>
+</g>
+<!-- Market awnings -->
+<path d="M76 145 98 132 121 145 98 158Z" fill="url(#cloth)" stroke="#68412c" stroke-width="2"/>
+<path d="M76 145 98 158 98 166 76 153Z" fill="#8b482e"/><path d="M98 158 121 145 121 153 98 166Z" fill="#d49a58"/>
+<path d="M125 161 147 148 170 161 147 174Z" fill="url(#gold)" stroke="#70502d" stroke-width="2"/>
+<path d="M125 161 147 174 147 182 125 169Z" fill="#9c6b30"/><path d="M147 174 170 161 170 169 147 182Z" fill="#e3c47c"/>
+<path d="M178 160 201 147 224 160 201 173Z" fill="url(#cloth)" stroke="#68412c" stroke-width="2"/>
+<path d="M178 160 201 173 201 181 178 168Z" fill="#8b482e"/><path d="M201 173 224 160 224 168 201 181Z" fill="#d49a58"/>
+<!-- Side arcade and columns -->
+<path d="M236 151 260 142 260 175 236 184Z" fill="#244b4b" stroke="#eadbb9" stroke-width="2"/>
+<path d="M269 139 285 133 285 167 269 173Z" fill="#183e42" stroke="#d8c69e" stroke-width="2"/>
+<path d="M238 149 259 141 259 149 238 157ZM270 137 284 132 284 140 270 145Z" fill="url(#gold)"/>
+<!-- Carved corner piers -->
+<path d="M58 128 70 123 82 128V180L70 185 58 180Z" fill="url(#front)" stroke="#5e4d34" stroke-width="2"/>
+<path d="M278 128 290 123 302 128V180L290 185 278 180Z" fill="url(#side)" stroke="#4e412e" stroke-width="2"/>
+<path d="M56 128 70 118 84 128 70 137Z" fill="url(#teal)" stroke="#eadbb9" stroke-width="2"/>
+<path d="M276 128 290 118 304 128 290 137Z" fill="url(#teal)" stroke="#eadbb9" stroke-width="2"/>
+<!-- Gold shop signs -->
+<g fill="url(#gold)" stroke="#694b27" stroke-width="1.5"><path d="M91 125 100 120 109 125 100 130Z"/><path d="M140 142 149 137 158 142 149 147Z"/><path d="M192 140 201 135 210 140 201 145Z"/></g>
+<path d="M90 211 180 243 270 211" fill="none" stroke="#eee0bd" stroke-width="2" opacity=".7"/>
 </svg>
