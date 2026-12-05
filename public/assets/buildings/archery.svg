@@ -1,25 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Okçu Ocağı">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 190" role="img" aria-label="Selçuklu Okçu Ocağı ve talim alanı">
 <defs>
- <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#e4d9b8"/><stop offset="1" stop-color="#93866b"/></linearGradient>
- <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#8a9c55"/><stop offset="1" stop-color="#4d6338"/></linearGradient>
- <linearGradient id="ground" x2="0" y2="1"><stop stop-color="#c9b47b"/><stop offset="1" stop-color="#77633e"/></linearGradient>
- <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="5"/></filter>
+ <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#e9dfc5"/><stop offset="1" stop-color="#9a8968"/></linearGradient>
+ <linearGradient id="tile" x2="0" y2="1"><stop stop-color="#278b91"/><stop offset="1" stop-color="#14545d"/></linearGradient>
+ <linearGradient id="earth" x2="0" y2="1"><stop stop-color="#d0b982"/><stop offset="1" stop-color="#806744"/></linearGradient>
+ <filter id="shade" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
-<ellipse cx="120" cy="165" rx="94" ry="13" fill="#10180f" opacity=".4" filter="url(#shadow)"/>
-<path d="M25 143 120 177 215 143 120 111Z" fill="#8d815f" stroke="#514a37" stroke-width="3"/>
-<path d="M37 140 120 168 203 140 120 113Z" fill="url(#ground)" stroke="#d8c18b" stroke-width="2"/>
-<path d="M62 92 120 111 120 158 62 137Z" fill="#b9aa88" stroke="#554d3c" stroke-width="3"/>
-<path d="M120 111 178 92 178 137 120 158Z" fill="#817b69" stroke="#514b3d" stroke-width="3"/>
-<path d="M62 92 120 59 178 92 120 111Z" fill="url(#roof)" stroke="#4a392b" stroke-width="4"/>
-<path d="M62 92 120 111 120 121 62 101Z" fill="#4d6338" opacity=".75"/>
-<path d="M120 111 178 92 178 103 120 121Z" fill="#352e25" opacity=".45"/>
-<path d="M89 104 105 109 105 144 89 138Z" fill="#35463b" stroke="#e1d1a9" stroke-width="2"/>
-<path d="M137 105 153 100 153 137 137 143Z" fill="#344238" stroke="#d9c79c" stroke-width="2"/>
-<path d="M111 128 129 134 129 161 111 155Z" fill="#49372a" stroke="#d8c49a" stroke-width="2"/>
-<path d="M120 59 120 48 127 44 127 64Z" fill="#d8c59a" opacity=".9"/>
-<path d="M49 88 120 48 191 88" fill="none" stroke="#e4d2a6" stroke-width="4" stroke-linecap="round"/>
-<path d="M73 91 73 82 83 76 83 96M157 96 157 76 167 82 167 93" fill="none" stroke="#eadab5" stroke-width="3"/>
-<path d="M62 137 120 158 178 137" fill="none" stroke="#e8d7ad" stroke-width="2"/>
-<path d="M44 145 120 172 196 145" fill="none" stroke="#3f4d32" stroke-width="3"/>
-<text x="120" y="28" text-anchor="middle" fill="#f5e8c4" font-family="Georgia,serif" font-size="17" font-weight="bold" stroke="#332b20" stroke-width="3" paint-order="stroke">A</text>
+<ellipse cx="120" cy="164" rx="101" ry="14" fill="#11180f" opacity=".35" filter="url(#shade)"/>
+<path d="M17 143 120 180 223 143 120 106Z" fill="#76684c" stroke="#403c2e" stroke-width="3"/>
+<path d="M27 141 120 174 213 141 120 109Z" fill="url(#earth)" stroke="#dfc994" stroke-width="2"/>
+<!-- raised stone training hall -->
+<path d="M57 91 120 113 120 158 57 136Z" fill="url(#stone)" stroke="#574d3b" stroke-width="3"/>
+<path d="M120 113 183 91 183 136 120 158Z" fill="#9e9278" stroke="#514936" stroke-width="3"/>
+<path d="M57 91 120 55 183 91 120 113Z" fill="url(#tile)" stroke="#4b3929" stroke-width="4"/>
+<path d="M69 88 120 62 171 88 120 105Z" fill="none" stroke="#d8c28d" stroke-width="3"/>
+<path d="M81 82 120 61 159 82" fill="none" stroke="#f0dfb4" stroke-width="2"/>
+<path d="M95 104 109 109 109 143 95 138Z" fill="#3b4036" stroke="#ead9b5" stroke-width="2"/>
+<path d="M132 109 146 104 146 138 132 143Z" fill="#343d37" stroke="#e8d6ae" stroke-width="2"/>
+<path d="M112 126 128 132 128 160 112 154Z" fill="#49382a" stroke="#e4d0a5" stroke-width="2"/>
+<!-- crenellated watch turret -->
+<path d="M112 54 112 32 120 24 128 32 128 54Z" fill="url(#stone)" stroke="#554a38" stroke-width="2"/>
+<path d="M108 34 108 26 114 26 114 31 120 25 126 31 126 26 132 26 132 34Z" fill="url(#tile)" stroke="#4b3929" stroke-width="2"/>
+<path d="M118 39 122 39 122 49 118 49Z" fill="#293a35"/>
+<!-- archery targets -->
+<g id="target-board" stroke="#5a4029" stroke-width="2">
+ <path d="M35 126 35 151M51 132 51 157" stroke="#55452f" stroke-width="3"/>
+ <circle cx="35" cy="119" r="12" fill="#f0dfb8"/><circle cx="35" cy="119" r="8" fill="#a84a36"/><circle cx="35" cy="119" r="3" fill="#e5c56d"/>
+ <circle cx="51" cy="125" r="10" fill="#f0dfb8"/><circle cx="51" cy="125" r="6" fill="#a84a36"/><circle cx="51" cy="125" r="2.5" fill="#e5c56d"/>
+</g>
+<!-- bow and arrow rack -->
+<g id="bow-rack" fill="none" stroke-linecap="round">
+ <path d="M190 111 Q210 124 190 139M196 113 Q214 125 196 137" stroke="#563b27" stroke-width="3"/>
+ <path d="M202 111 202 145M207 113 207 147M212 116 212 149" stroke="#d8c18c" stroke-width="2"/>
+ <path d="M201 111 199 115 203 115ZM206 113 204 117 208 117ZM211 116 209 120 213 120Z" fill="#d9d5c5" stroke="#665c49" stroke-width="1"/>
+</g>
+<!-- stone paving and Seljuk geometric inlay -->
+<path d="M63 139 120 159 177 139" fill="none" stroke="#f0dfb9" stroke-width="2"/>
+<path d="M120 116 127 120 120 124 113 120Z" fill="#2b8585" stroke="#e4cf9b" stroke-width="1"/>
+<path d="M27 143 120 176 213 143" fill="none" stroke="#4b5235" stroke-width="3"/>
 </svg>

@@ -310,7 +310,13 @@ test("V2 serves the Göktürk village image with nine compact building numbers",
     const buildingAsset=await fetch(base+assetPath);
     assert.equal(buildingAsset.status,200,assetPath);
     assert.match(buildingAsset.headers.get("content-type"),/image\/svg\+xml/);
-    assert.match(await buildingAsset.text(),/<svg\b/);
+    const svg=await buildingAsset.text();
+    assert.match(svg,/<svg\b/);
+    if(assetPath.endsWith("/archery.svg")){
+      assert.match(svg,/aria-label="Selçuklu Okçu Ocağı ve talim alanı"/);
+      assert.match(svg,/id="target-board"/);
+      assert.match(svg,/id="bow-rack"/);
+    }
   }
   assert.match(appScript,/node\.querySelector\("\.building-label"\)/);
   assert.match(appScript,/node\.querySelector\("\.building-index"\)/);
